@@ -1,3 +1,5 @@
-tx_id,category,status,amount
-TEST001,Electronics,APPROVED,300
-TEST002,Clothing,DECLINED,900
+TX9001,electronics,APPROVED,420
+TX9002,travel,FLAGGED,620
+TX9003,food,APPROVED,780
+TX9004,electronics,DECLINED,880
+TX9005,travel,APPROVED,1100
