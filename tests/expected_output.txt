@@ -1,0 +1,4 @@
+PAYMENT TRANSACTION LEDGER
+==========================
+TEST001 | Electronics | APPROVED | 300 | NORMAL
+TEST002 | Clothing | DECLINED | 900 | HIGH VALUE
