@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/build-pipeline
   pull_request:
     branches:
       - main
@@ -16,5 +17,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Register CI gate
-        run: echo "CI gate registered!"
+      - name: Secret scan
+        run: |
+          if grep -RInE '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----)' --exclude-dir=.git .; then
+            echo "Potential secret detected!"
+            exit 1
+          else
+            echo "Secret scan passed."
+          fi
+
+      - name: Check CSV batches
+        run: ./scripts/check_ledger.sh
+
+      - name: Generate ledger
+        run: ./scripts/generate_ledger.sh
+
+      - name: Functional test
+        run: |
+          mkdir -p tests/tmp/batches
+          cp tests/sample_batches/sample.csv tests/tmp/batches/
+          (cd tests/tmp && ../../scripts/generate_ledger.sh > actual_output.txt)
+          diff -u tests/expected_output.txt tests/tmp/actual_output.txt
+          rm -rf tests/tmp

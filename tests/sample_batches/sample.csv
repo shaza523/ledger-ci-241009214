@@ -1,0 +1,3 @@
+tx_id,category,status,amount
+TEST001,Electronics,APPROVED,300
+TEST002,Clothing,DECLINED,900

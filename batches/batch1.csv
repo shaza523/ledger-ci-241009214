@@ -1,0 +1,6 @@
+tx_id,category,status,amount
+TXN001,Electronics,APPROVED,250
+TXN002,Clothing,APPROVED,800
+TXN003,Electronics,FLAGGED,450
+TXN004,Food,DECLINED,1200
+TXN005,Clothing,APPROVED,100
