@@ -18,7 +18,7 @@ for file in "$INPUT_DIR"/*.csv; do
             if [ "$amount" -ge "$HIGH_VALUE_LIMIT" ]; then
                 echo "$tx_id | $category | $status | $amount | HIGH VALUE"
             else
-                echo "$tx_id | $category | $status | $amount | NORMAL"
+                echo "$tx_id | $category | $status | $amount | REGULAR"
             fi
         fi
     done
